@@ -1,4 +1,4 @@
-package dev.enes.paritas.purchasingpower;
+package dev.enes.paritas.purchasingpower.web;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;

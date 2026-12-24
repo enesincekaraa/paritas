@@ -1,5 +1,8 @@
-package dev.enes.paritas.purchasingpower;
+package dev.enes.paritas.purchasingpower.application;
 
+import dev.enes.paritas.purchasingpower.web.PurchasingPowerResponse;
+import dev.enes.paritas.purchasingpower.domain.PppFactor;
+import dev.enes.paritas.purchasingpower.domain.PurchasingPowerCalculator;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -21,7 +24,7 @@ public class PurchasingPowerService {
     }
 
 
-    public PurchasingPowerResponse convert(BigDecimal amount,String from,String to, int year){
+    public PurchasingPowerResponse convert(BigDecimal amount, String from, String to, int year){
         PppFactor source = findFactor(from,year);
         PppFactor target = findFactor(to, year);
 

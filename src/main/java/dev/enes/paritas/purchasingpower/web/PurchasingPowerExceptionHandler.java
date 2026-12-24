@@ -1,6 +1,8 @@
-package dev.enes.paritas.purchasingpower;
+package dev.enes.paritas.purchasingpower.web;
 
 import java.util.stream.Collectors;
+
+import dev.enes.paritas.purchasingpower.application.PppFactorNotFoundException;
 import org.springframework.context.MessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

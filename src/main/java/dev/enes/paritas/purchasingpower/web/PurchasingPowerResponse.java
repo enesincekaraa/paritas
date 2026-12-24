@@ -1,4 +1,4 @@
-package dev.enes.paritas.purchasingpower;
+package dev.enes.paritas.purchasingpower.web;
 
 import java.math.BigDecimal;
 

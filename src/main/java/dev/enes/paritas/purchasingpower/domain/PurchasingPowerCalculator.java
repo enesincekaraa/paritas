@@ -1,4 +1,4 @@
-package dev.enes.paritas.purchasingpower;
+package dev.enes.paritas.purchasingpower.domain;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

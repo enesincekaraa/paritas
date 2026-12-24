@@ -1,5 +1,6 @@
-package dev.enes.paritas.purchasingpower;
+package dev.enes.paritas.purchasingpower.web;
 
+import dev.enes.paritas.purchasingpower.application.PurchasingPowerService;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import org.springframework.web.bind.annotation.GetMapping;
