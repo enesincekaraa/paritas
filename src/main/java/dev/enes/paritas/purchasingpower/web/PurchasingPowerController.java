@@ -14,7 +14,6 @@ public class PurchasingPowerController {
 
     private static final String COUNTRY_CODE = "[A-Z]{3}";
 
-
     private final PurchasingPowerService service;
 
     public PurchasingPowerController(PurchasingPowerService service) {
@@ -39,6 +38,8 @@ public class PurchasingPowerController {
             @RequestParam
             int year
             ){
-        return service.convert(amount,from,to,year);
+
+        BigDecimal equivalentAmount = service.convert(amount,from,to,year);
+        return new PurchasingPowerResponse(amount, from, to, year, equivalentAmount);
     }
 }
