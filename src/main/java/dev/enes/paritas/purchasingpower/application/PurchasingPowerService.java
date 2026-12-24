@@ -1,12 +1,10 @@
 package dev.enes.paritas.purchasingpower.application;
 
-import dev.enes.paritas.purchasingpower.web.PurchasingPowerResponse;
 import dev.enes.paritas.purchasingpower.domain.PppFactor;
 import dev.enes.paritas.purchasingpower.domain.PurchasingPowerCalculator;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Service
 public class PurchasingPowerService {

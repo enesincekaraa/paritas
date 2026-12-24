@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: paritas
+
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${POSTGRES_DB:paritas}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:}
