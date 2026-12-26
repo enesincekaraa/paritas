@@ -65,4 +65,15 @@ class PurchasingPowerApiTest {
                 .andExpect(jsonPath("$.detail").value(
                         containsString("from must be a three-letter uppercase code")));
     }
+
+    @Test
+    void usesPppDataOfRequestedYear() throws Exception {
+        mockMvc.perform(get(URL)
+                        .param("amount", "10000")
+                        .param("from", "TUR")
+                        .param("to", "DEU")
+                        .param("year", "2020"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.equivalentAmount").value(2958.87));
+    }
 }
