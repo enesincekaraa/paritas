@@ -18,6 +18,13 @@ public class JdbcPppFactorRepository implements PppFactorRepository {
               and year = :year
             """;
 
+    private static final String UPSERT = """
+            insert into ppp_factor (country_code, year, value)
+            values (:countryCode, :year, :value)
+            on conflict (country_code, year)
+            do update set value = excluded.value
+            """;
+
     private final JdbcClient jdbcClient;
 
     public JdbcPppFactorRepository(JdbcClient jdbcClient) {
@@ -35,5 +42,14 @@ public class JdbcPppFactorRepository implements PppFactorRepository {
                         resultSet.getInt("year"),
                         resultSet.getBigDecimal("value")
                 )).optional();
+    }
+
+    @Override
+    public void save(PppFactor factor) {
+        jdbcClient.sql(UPSERT)
+                .param("countryCode", factor.countryCode())
+                .param("year", factor.year())
+                .param("value", factor.value())
+                .update();
     }
 }
